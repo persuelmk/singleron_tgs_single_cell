@@ -13,7 +13,7 @@ from singleron_tgs_single_cell.chemistry import (
     resolve_chemistry_name,
     revcomp,
 )
-from singleron_tgs_single_cell.cli import build_parser
+from singleron_tgs_single_cell.cli import _prepare_run_config, build_parser
 from singleron_tgs_single_cell.structure_coords import offsets_after_b_end
 
 
@@ -134,7 +134,7 @@ def test_cli_defaults_and_overrides():
         ]
     )
     assert ns.mode == "tgs-fast"
-    assert ns.chemistry == "auto"
+    assert ns.chemistry is None
     assert ns.umi_engine == "fast"
     cfg = build_runtime_config(
         chemistry="GEXSCOPE-V2",
@@ -165,3 +165,28 @@ def test_cli_defaults_and_overrides():
     assert ns2.chemistry == "GEXSCOPE-V3"
     assert ns2.max_segment_ed == 1
     assert ns2.max_total_ed == 3
+
+
+def test_json_chemistry_and_detected_primer_precedence(tmp_path):
+    import json
+
+    bcs = [_first_bc(f"GEXSCOPE-V2/bc{i}.txt") for i in range(1, 4)]
+    pair = LINKER_PAIRS_16BP[3]
+    seq = (PRIMER_5_SHORT_R1 + bcs[0] + pair["a"] + bcs[1] + pair["b"] + bcs[2]
+           + "C" + "ACGTACGTACGT" + "T" * 18 + "G" * 80)
+    fq = tmp_path / "reads.fq"
+    _write_fq(fq, [seq] * 30)
+    whitelist = tmp_path / "whitelist"
+    whitelist.write_text("_".join(bcs) + "\n")
+    config_path = tmp_path / "config.json"
+    config_path.write_text(json.dumps({"chemistry": "GEXSCOPE-V1"}))
+    args = ["run", "--config", str(config_path), "--tgs-fastq", str(fq),
+            "--whitelist", str(whitelist), "--ref-fasta", "ref.fa",
+            "--gtf", "ref.gtf", "--outdir", str(tmp_path / "out")]
+
+    cfg, detection = _prepare_run_config(build_parser().parse_args(args))
+    assert cfg.data["chemistry"] == "GEXSCOPE-V1"
+    assert detection is None
+    cfg, detection = _prepare_run_config(build_parser().parse_args(args + ["--chemistry", "auto"]))
+    assert cfg.data["chemistry"] == "GEXSCOPE-V2"
+    assert cfg.data["orientation"]["primer_5"] == detection["primer_5"] == PRIMER_5_SHORT_R1

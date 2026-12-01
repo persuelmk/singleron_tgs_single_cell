@@ -11,6 +11,7 @@ import csv
 import json
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from collections import Counter
 from pathlib import Path
 
@@ -90,23 +91,21 @@ def merge_ngs_region(
 ) -> Path:
   """Extract ``region`` from each NGS BAM and merge into one coord-sorted BAM."""
   output_bam.parent.mkdir(parents=True, exist_ok=True)
-  parts_dir = output_bam.parent / ".ngs_parts"
-  parts_dir.mkdir(parents=True, exist_ok=True)
-  parts: list[Path] = []
-  for i, path in enumerate(bam_paths):
-    part = parts_dir / f"part_{i:02d}.bam"
-    if not part.is_file() or part.stat().st_size == 0:
-      print(f"[ngs] extract {path} {region} → {part}", flush=True)
+  with TemporaryDirectory(prefix=".ngs_parts_", dir=output_bam.parent) as work:
+    parts: list[str] = []
+    for i, path in enumerate(bam_paths):
+      part = str(Path(work) / f"part_{i:02d}.bam")
       subprocess.run(
-        [samtools, "view", "-b", "-@", str(threads), "-o", str(part), path, region],
+        [samtools, "view", "-b", "-@", str(threads), "-o", part, path, region],
         check=True,
       )
-    parts.append(part)
-  tmp = Path(str(output_bam) + ".partial")
-  cmd = [samtools, "merge", "-f", "-@", str(threads), "-o", str(tmp), *[str(p) for p in parts]]
-  print("[ngs] merge " + " ".join(cmd), flush=True)
-  subprocess.run(cmd, check=True)
-  tmp.replace(output_bam)
+      parts.append(part)
+    tmp = Path(work) / "merged.bam"
+    subprocess.run(
+      [samtools, "merge", "-f", "-@", str(threads), "-o", str(tmp), *parts],
+      check=True,
+    )
+    tmp.replace(output_bam)
   subprocess.run([samtools, "index", "-@", str(threads), str(output_bam)], check=True)
   return output_bam
 

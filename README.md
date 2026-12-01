@@ -55,6 +55,7 @@ stsc run \
   --resume
 ```
 
+- TGS 输入支持未压缩 FASTQ 和 gzip 压缩 FASTQ。
 - 默认参数：`--mode tgs-fast`、`--chemistry auto`、`--umi-engine fast`、`--max-segment-ed 2`、`--max-total-ed 5`、`--umi-threshold 2`。
 - 如果 `<ref-fasta>.mmi` 索引已存在，会自动复用；否则可用 `--ref-mmi` 指定。
 - 运行前会自动写出 `out_sample/detected_chemistry.json` 与 `out_sample/resolved_config.json`，保证完全可复现。
@@ -86,7 +87,7 @@ stsc run \
   --outdir ./out_rescued \
   --threads 16 --resume
 
-# 兼容传统 JSON 配置（CLI 参数优先覆盖 JSON）
+# 兼容传统 JSON 配置（化学版本按 CLI、JSON、自动检测的顺序解析，显式传 auto 可强制探测）
 stsc run --config configs/example.tier1_only.json --outdir ./out_cfg --threads 16 --resume
 ```
 

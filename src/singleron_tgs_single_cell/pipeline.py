@@ -118,6 +118,11 @@ class PipelineRunner:
     def _resume_fingerprint(self) -> str:
         """Fingerprint parameters plus cheap, stable input metadata."""
         inputs = self._inputs_for_summary()
+        inputs.pop("config_path")
+        cfg = self.options.config
+        inputs["reference_mmi"] = cfg.reference_mmi
+        for i, bam in enumerate(self.options.ngs_bams):
+            inputs[f"ngs_bam_{i}"] = bam
         input_meta = {}
         for name, value in inputs.items():
             if not value:
@@ -136,7 +141,8 @@ class PipelineRunner:
         parameters = self._parameters_for_summary()
         parameters.pop("resume", None)  # execution/recovery policy, not a scientific parameter
         payload = {
-            "checkpoint_schema": 1,
+            "checkpoint_schema": 2,
+            "config": cfg.data,
             "parameters": parameters,
             "inputs": input_meta,
             "code": [
@@ -216,7 +222,9 @@ class PipelineRunner:
 
     @property
     def chr_tgs_fq(self) -> Path:
-        return self.out / "00_extract" / f"{self.label}_tgs.fq.gz"
+        source = self.options.config.tgs_fastq
+        suffix = ".fq" if self.options.tier1_only and source and not source.endswith(".gz") else ".fq.gz"
+        return self.out / "00_extract" / f"{self.label}_tgs{suffix}"
 
     @property
     def chr_ngs_bam(self) -> Path:
@@ -687,7 +695,13 @@ class PipelineRunner:
 
     def step_umi_fast(self) -> None:
         umi_dir = self.out / "04_umi_tags"
-        tmp_dir = Path(self.options.tmpdir) if self.options.tmpdir else (self.out / "tmp_umi")
+        scratch_root = Path(self.options.tmpdir) if self.options.tmpdir else (self.out / "tmp_umi")
+        bam_stat = self.align_bam.stat()
+        scratch_key = hashlib.sha256(json.dumps([
+            self._resume_fingerprint(), str(self.align_bam.resolve()),
+            bam_stat.st_size, bam_stat.st_mtime_ns,
+        ]).encode()).hexdigest()[:24]
+        tmp_dir = scratch_root / scratch_key
         tmp_dir.mkdir(parents=True, exist_ok=True)
         chrom_w = min(max(1, self.options.chrom_workers), max(1, self.options.threads))
         umi_w = min(max(1, self.options.umi_workers), max(1, self.options.threads))
@@ -757,40 +771,38 @@ class PipelineRunner:
             ngs_bam_path = Path(ngs_bams[0])
         else:
             ngs_bam_path = self.out / "00_extract" / f"{self.label}.merged.ngs.bam"
-            if not ngs_bam_path.is_file() or ngs_bam_path.stat().st_size == 0:
-                if self.options.region:
-                    merge_ngs_region(
-                        ngs_bams,
-                        self.options.region,
-                        ngs_bam_path,
-                        threads=self.options.threads,
-                    )
-                else:
-                    import subprocess
-                    subprocess.run(
-                        ["samtools", "merge", "-f", "-@", str(self.options.threads), str(ngs_bam_path), *ngs_bams],
-                        check=True,
-                    )
-                    subprocess.run(["samtools", "index", "-@", str(self.options.threads), str(ngs_bam_path)], check=True)
+            if self.options.region:
+                merge_ngs_region(
+                    ngs_bams,
+                    self.options.region,
+                    ngs_bam_path,
+                    threads=self.options.threads,
+                )
+            else:
+                import subprocess
+                subprocess.run(
+                    ["samtools", "merge", "-f", "-@", str(self.options.threads), str(ngs_bam_path), *ngs_bams],
+                    check=True,
+                )
+                subprocess.run(["samtools", "index", "-@", str(self.options.threads), str(ngs_bam_path)], check=True)
 
         # Tier2 realign spans
         realign_spans = Path(f"{self.tier2_realign_prefix}.spans.tsv")
-        if not realign_spans.is_file() or realign_spans.stat().st_size == 0:
-            invoke(
-                tier2_realign_main,
-                [
-                    "--stage1-tsv",
-                    str(self.stage1_tsv),
-                    "--tgs-fastq",
-                    str(self.chr_tgs_fq),
-                    "--reference-fasta",
-                    self.options.config.reference_fasta,
-                    "--output-prefix",
-                    str(self.tier2_realign_prefix),
-                    "--threads",
-                    str(self.options.threads),
-                ],
-            )
+        invoke(
+            tier2_realign_main,
+            [
+                "--stage1-tsv",
+                str(self.stage1_tsv),
+                "--tgs-fastq",
+                str(self.chr_tgs_fq),
+                "--reference-fasta",
+                self.options.config.reference_fasta,
+                "--output-prefix",
+                str(self.tier2_realign_prefix),
+                "--threads",
+                str(self.options.threads),
+            ],
+        )
 
         if self.options.rescue_mode == "confidence":
             rescue_prefix = self.out / "02_barcode" / f"{self.label}_tier2_confidence"
@@ -918,6 +930,13 @@ class PipelineRunner:
             "threads": opt.threads,
             "mode": opt.mode,
             "umi_engine": opt.umi_engine,
+            "umi_threshold": opt.umi_threshold,
+            "umi_buckets": opt.umi_buckets,
+            "chrom_workers": opt.chrom_workers,
+            "umi_workers": opt.umi_workers,
+            "region_bp": opt.region_bp,
+            "rescue_mode": opt.rescue_mode,
+            "ngs_bams": list(opt.ngs_bams),
             "chemistry": cfg.data.get("chemistry", "custom"),
             "tier1_only": opt.tier1_only,
             "enable_tier3_raw": opt.enable_tier3_raw,

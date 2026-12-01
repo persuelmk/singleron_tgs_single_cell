@@ -104,7 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     run.add_argument(
         "--chemistry",
-        default="auto",
+        default=None,
         help=(
             "Singleron chemistry preset (default: auto). Supports all official CeleScope versions "
             "(GEXSCOPE-V1, GEXSCOPE-V2, GEXSCOPE-V3, flv_rna, flv_rna-V2, plus aliases like scopeV2.1.0, scopeV2.2.1, scopeV3.0.1) "
@@ -273,29 +273,27 @@ def _prepare_run_config(ns: argparse.Namespace) -> tuple[SampleConfig, dict | No
     tgs_fq = ns.tgs_fastq or ((base_data.get("tgs") or {}).get("fastq") if base_data else None)
     wl_path = ns.whitelist or ((base_data.get("ngs") or {}).get("filtered_barcodes") if base_data else None)
 
-    chem_arg = resolve_chemistry_name(ns.chemistry)
+    cfg_chem = (base_data or {}).get("chemistry")
+    chem_arg = resolve_chemistry_name(ns.chemistry or cfg_chem or "auto")
+    custom_layout = (
+        ns.chemistry is None and not cfg_chem and base_data
+        and base_data.get("pattern") and base_data.get("linker_pairs")
+    )
     detection = None
-    if chem_arg == "auto":
-        # If user supplied a full config with explicit pattern+linker_pairs and did not override chemistry,
-        # still auto-detect when tgs_fq is available unless config explicitly sets chemistry != auto.
-        cfg_chem = (base_data or {}).get("chemistry")
-        if base_data and base_data.get("pattern") and base_data.get("linker_pairs") and not cfg_chem:
-            # Backward-compatible --config JSON with explicit layout
-            pass
-        elif tgs_fq or wl_path:
-            detection = detect_chemistry(tgs_fq, wl_path, max_reads=ns.detect_max_reads)
-            det_path = out_dir / "detected_chemistry.json"
-            det_path.write_text(
-                json.dumps(detection.to_dict(), indent=2, ensure_ascii=False) + "\n",
-                encoding="utf-8",
-            )
-            print(
-                f"[stsc] Auto-detected chemistry: {detection.chemistry} ({detection.pattern}, "
-                f"confidence={detection.confidence}, primer_5={detection.primer_5_type}) -> {det_path}",
-                file=sys.stderr,
-            )
-            for w in detection.warnings:
-                print(f"[stsc][WARN] {w}", file=sys.stderr)
+    if chem_arg == "auto" and not custom_layout and (tgs_fq or wl_path):
+        detection = detect_chemistry(tgs_fq, wl_path, max_reads=ns.detect_max_reads)
+        det_path = out_dir / "detected_chemistry.json"
+        det_path.write_text(
+            json.dumps(detection.to_dict(), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(
+            f"[stsc] Auto-detected chemistry: {detection.chemistry} ({detection.pattern}, "
+            f"confidence={detection.confidence}, primer_5={detection.primer_5_type}) -> {det_path}",
+            file=sys.stderr,
+        )
+        for w in detection.warnings:
+            print(f"[stsc][WARN] {w}", file=sys.stderr)
 
     first_ngs_bam = ns.ngs_bam[0] if ns.ngs_bam else None
     resolved = build_runtime_config(
@@ -338,7 +336,9 @@ def _prepare_run_config(ns: argparse.Namespace) -> tuple[SampleConfig, dict | No
         raise SystemExit("Missing required input(s): " + "; ".join(missing))
 
     resolved_path = out_dir / "resolved_config.json"
-    resolved_path.write_text(json.dumps(resolved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    config_text = json.dumps(resolved, indent=2, ensure_ascii=False) + "\n"
+    if not resolved_path.exists() or resolved_path.read_text(encoding="utf-8") != config_text:
+        resolved_path.write_text(config_text, encoding="utf-8")
     return SampleConfig(path=resolved_path, data=resolved), (detection.to_dict() if detection else None)
 
 

@@ -851,14 +851,12 @@ def build_runtime_config(
     orient.setdefault("config", "+:Illumina,-ISPCR|-:ISPCR,-Illumina")
     orient.setdefault("end_window", 150)
     orient.setdefault("fallback_linker", True)
-    if detection is not None and not base_config:
-        orient["primer_5"] = detection.primer_5
-        orient["primer_3"] = detection.primer_3
-        orient["max_edits"] = detection.primer_5_max_edits
-    else:
-        orient.setdefault("primer_5", PRIMER_5_FULL_R1)
-        orient.setdefault("primer_3", PRIMER_3_ISPCR)
-        orient.setdefault("max_edits", 3)
+    orient.setdefault("primer_5", detection.primer_5 if detection else PRIMER_5_FULL_R1)
+    orient.setdefault("primer_3", detection.primer_3 if detection else PRIMER_3_ISPCR)
+    orient.setdefault(
+        "max_edits",
+        detection.primer_5_max_edits if detection and orient["primer_5"] == detection.primer_5 else 3,
+    )
     if primer_5:
         orient["primer_5"] = primer_5
     if primer_3:
