@@ -1,0 +1,318 @@
+{
+  "status": "ANALYZED_EXPLORATORY",
+  "label": "chr1_3000001_13000000",
+  "region": "chr1:3000001-13000000",
+  "barcode_tags": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_barcode_tags.realign.tsv",
+  "steps": {
+    "extract.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "chr_subset_extract",
+      "chrom": "chr1",
+      "region": "chr1:3000001-13000000",
+      "label": "chr1_3000001_13000000",
+      "inputs": {
+        "ngs_bam": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/sc_NGScDNA_C57_M_m1_testis_Aligned.sortedByCoord.out.bam",
+        "tgs_bam": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/02_scONT/c57/minimap2/sc_ontcDNA_C57_M_m1_testis.sorted.bam",
+        "tgs_fastq": null
+      },
+      "outputs": {
+        "ngs_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_ngs.bam",
+        "tgs_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.bam",
+        "ngs_read_ids": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_ngs_read_ids.txt",
+        "tgs_read_ids": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs_read_ids.txt",
+        "tgs_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz"
+      },
+      "counts": {
+        "ngs_alignments": 508516,
+        "tgs_alignments": 11036,
+        "ngs_unique_read_ids": 508516,
+        "tgs_unique_read_ids": 11036,
+        "wanted": 11036,
+        "found": 11036,
+        "missing": 0,
+        "source": "bam"
+      },
+      "runtime_seconds": 17.092
+    },
+    "chr1_3000001_13000000.structure_qc.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "full_length_and_chimera_qc",
+      "inputs": {
+        "stage1": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz"
+      },
+      "outputs": {
+        "structure_qc_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/01_full_length/chr1_3000001_13000000.structure_qc.tsv",
+        "full_length_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/01_full_length/chr1_3000001_13000000.full_length.fq.gz"
+      },
+      "parameters": {
+        "chimera_prefix_bp": 50
+      },
+      "counts": {
+        "reads": 11036,
+        "no_linker": 3617,
+        "chimera": 5331,
+        "full_length": 1965,
+        "linker_not_full_length": 122,
+        "orientation_ambiguous": 1
+      },
+      "rates": {
+        "full_length_over_all": 0.178054,
+        "chimera_over_all": 0.483055,
+        "chimera_over_structure_pass": 0.730674,
+        "no_linker_over_all": 0.327746
+      }
+    },
+    "chr1_3000001_13000000_stage1.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "first_stage_only_no_ngs_read_scan",
+      "sample": "c57_m1_testis_chr1_3000001_13000000",
+      "sampling": "sequential_first_N_from_fastq",
+      "method": "updated_fuzzy_stage1_sw_full_read",
+      "input_reads": 11036,
+      "filtered_whitelist_cells": 18173,
+      "parameters": {
+        "tgs": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz",
+        "barcodes": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/filtered/barcodes.tsv.gz",
+        "config": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/external/FuLengthInfer/config/mia_c57_testis.json",
+        "output_prefix": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1",
+        "sample_name": "c57_m1_testis_chr1_3000001_13000000",
+        "limit": 0,
+        "search_mode": "full_read",
+        "window": 120,
+        "linker_edits": 2,
+        "linker_total": 4,
+        "linker_indels": 2,
+        "middle_slop": 3,
+        "min_polyt": 8,
+        "orientation_margin": 0,
+        "max_segment_ed": 2,
+        "max_total_ed": 5
+      },
+      "smith_waterman": {
+        "match": 2,
+        "mismatch": -2,
+        "gap": -3,
+        "require_full_query_coverage": true,
+        "enumerate_all_hits": true
+      },
+      "counts": {
+        "reads": 11036,
+        "no_linker_pair": 3617,
+        "structure_pass": 7296,
+        "tier1": 4620,
+        "any_barcode_candidate": 7294,
+        "unique_best": 4945,
+        "tier2": 2591,
+        "best_barcode_tie": 2349,
+        "polyt_fail": 122,
+        "no_filtered_barcode_candidate": 125,
+        "tier3": 83,
+        "orientation_or_structure_ambiguous": 1
+      },
+      "rates_denominator_all_reads": {
+        "no_linker_pair": 0.327746,
+        "structure_pass": 0.661109,
+        "tier1": 0.41863,
+        "any_barcode_candidate": 0.660928,
+        "unique_best": 0.448079,
+        "tier2": 0.234777,
+        "best_barcode_tie": 0.212849,
+        "polyt_fail": 0.011055,
+        "no_filtered_barcode_candidate": 0.011327,
+        "tier3": 0.007521,
+        "orientation_or_structure_ambiguous": 9.1e-05
+      },
+      "runtime_seconds": 1570.18,
+      "detail_sha256": "0b3254b09756e047e05704ed9a9cd83534f51bc3c93e42536e4aaa03c696d2dc"
+    },
+    "chr1_3000001_13000000_barcode_tags.realign.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "merged_barcode_correction",
+      "inputs": {
+        "stage1": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz",
+        "tier2_rescue": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_joint_realign.tsv",
+        "tier3_rescue": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier3_raw_joint.tsv",
+        "tier2_cell_region": null
+      },
+      "output_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_barcode_tags.realign.tsv",
+      "counts": {
+        "reads": 11036,
+        "no_raw_barcode": 3617,
+        "tier1_unique": 4609,
+        "with_cb": 4965,
+        "with_cr_cy": 7419,
+        "tier3_raw_rescue": 204,
+        "tier2_unresolved": 2235,
+        "tier2_joint_rescue": 152,
+        "tier1_ambiguous": 11
+      }
+    },
+    "chr1_3000001_13000000_tier2_realign.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "method": "tier2_trim_polyt_cdna_then_minimap2_splice_primary_span",
+      "inputs": {
+        "stage1_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "tgs_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz",
+        "reference_fasta": "/mnt/raid66/Personal_data/xiaruolan/workspace/refseq/GRCm39.primary_assembly.genome.fa"
+      },
+      "outputs": {
+        "trimmed_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.trimmed.fq.gz",
+        "sorted_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.sorted.bam",
+        "spans_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.spans.tsv",
+        "minimap2_log": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.minimap2.log"
+      },
+      "trim_counts": {
+        "tier2_reads": 2591,
+        "trimmed": 2589,
+        "too_short": 2
+      },
+      "align_status_counts": {
+        "mapped": 2548,
+        "unmapped": 41,
+        "missing_from_bam": 2
+      },
+      "mapped_span_length": {
+        "n": 2548,
+        "median": 3888,
+        "mean": 12719.6,
+        "max": 234866
+      },
+      "duration_s": 133.056
+    },
+    "chr1_3000001_13000000_tier2_joint_realign.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "method": "joint_ngs_record_cdna_barcode_umi",
+      "protocol": "docs/protocols/tier2_rescue_bam_tags_no_linker_v2.md",
+      "rule": "same NGS record must pass R2 containment, CR barcode segments, and UR UMI; then unique best cell by containment with margin > min_cell_margin",
+      "parameters": {
+        "stage1_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "tgs_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz",
+        "tgs_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.bam",
+        "ngs_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_ngs.bam",
+        "barcodes": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/filtered/barcodes.tsv.gz",
+        "output_prefix": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_joint_realign",
+        "spans_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.spans.tsv",
+        "kmer_size": 11,
+        "min_containment": 0.6,
+        "max_segment_ed": 2,
+        "max_umi_ed": 3,
+        "min_cell_margin": 0.05,
+        "span_source": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.spans.tsv"
+      },
+      "tier2_reads": 2591,
+      "status_counts": {
+        "no_passing_joint_record": 2296,
+        "missing_input": 143,
+        "rescued_joint": 152
+      },
+      "rescued_joint": 152,
+      "total_passing_joint_records": 348,
+      "duration_s": 42.144
+    },
+    "chr1_3000001_13000000_tier3_raw_joint.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "tier3_raw_whitelist_joint_rescue",
+      "method": "same joint gates as tier2 but raw whitelist candidates; tier2-unresolved only",
+      "caution": "raw-only rescued cells are not filtered cells; report separately from tier2",
+      "parameters": {
+        "stage1_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "tgs_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz",
+        "tgs_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.bam",
+        "ngs_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_ngs.bam",
+        "raw_barcodes": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/raw/barcodes.tsv.gz",
+        "filtered_barcodes": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/filtered/barcodes.tsv.gz",
+        "tier2_joint_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_joint_realign.tsv",
+        "output_prefix": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier3_raw_joint",
+        "spans_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.spans.tsv",
+        "kmer_size": 11,
+        "min_containment": 0.6,
+        "max_segment_ed": 2,
+        "max_umi_ed": 3,
+        "min_cell_margin": 0.05,
+        "span_source": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_tier2_realign.spans.tsv"
+      },
+      "tier2_reads_total": 2591,
+      "tier2_already_rescued_skipped": 152,
+      "tier3_input_reads": 2439,
+      "raw_whitelist_cells": 884736,
+      "filtered_whitelist_cells": 18173,
+      "status_counts": {
+        "rescued_raw_joint": 204,
+        "no_passing_joint_record": 2105,
+        "missing_input": 129,
+        "ambiguous_multi_cell": 1
+      },
+      "rescued_raw_joint": 204,
+      "rescued_assigned_to_filtered_cell": 1,
+      "rescued_assigned_to_raw_only_cell": 203,
+      "tier2_plus_tier3_rescued": 356,
+      "tier2_plus_tier3_rate": 0.13739868776534156,
+      "total_passing_joint_records": 434,
+      "duration_s": 33.119
+    },
+    "chr1_3000001_13000000_trim.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "trim_polyt_cdna",
+      "inputs": {
+        "stage1": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/00_extract/chr1_3000001_13000000_tgs.fq.gz"
+      },
+      "outputs": {
+        "trimmed_fastq": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/03_align/chr1_3000001_13000000_tgs.trimmed.fq.gz",
+        "trim_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/03_align/chr1_3000001_13000000_trim.tsv"
+      },
+      "counts": {
+        "reads": 11036,
+        "skipped_not_structure_pass": 3740,
+        "trimmed": 7290,
+        "too_short": 6
+      }
+    },
+    "chr1_3000001_13000000_umi_cluster.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "umi_directional_clustering",
+      "inputs": {
+        "stage1": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_stage1.tsv.gz",
+        "barcode_tags": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/02_barcode/chr1_3000001_13000000_barcode_tags.realign.tsv",
+        "align_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/03_align/chr1_3000001_13000000_tgs.trimmed.sorted.bam"
+      },
+      "output_tsv": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/04_umi_tags/chr1_3000001_13000000_all_tags.tsv",
+      "parameters": {
+        "ref_interval": 1000,
+        "umi_threshold": 2
+      },
+      "counts": {
+        "reads": 7419,
+        "reads_with_cb": 4965,
+        "reads_with_ub": 7419,
+        "raw_unique_umis": 7398,
+        "corrected_unique_umis": 7391,
+        "clustered_reads": 4965,
+        "singleton_or_no_cb": 2454
+      }
+    },
+    "chr1_3000001_13000000_tagged.summary.json": {
+      "status": "ANALYZED_EXPLORATORY",
+      "scope": "bam_annotate_cb_cr_cy_ur_ub_uy",
+      "inputs": {
+        "input_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/03_align/chr1_3000001_13000000_tgs.trimmed.sorted.bam",
+        "tags": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/04_umi_tags/chr1_3000001_13000000_all_tags.tsv"
+      },
+      "output_bam": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline/04_umi_tags/chr1_3000001_13000000_tgs.tagged.sorted.bam",
+      "counts": {
+        "tag_rows": 7419,
+        "alignments": 9850,
+        "matched_read_id": 9850,
+        "wrote_CR": 9850,
+        "wrote_CY": 9850,
+        "wrote_CB": 6636,
+        "wrote_UR": 9850,
+        "wrote_UY": 9850,
+        "wrote_UB": 9850,
+        "alignments_with_any_tag": 9850
+      }
+    }
+  }
+}

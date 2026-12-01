@@ -1,0 +1,36 @@
+{
+  "sample_id": "example_full_pipeline",
+  "reference_genome_fasta": "/path/to/genome.fa",
+  "reference_annotation_gtf": "/path/to/genes.gtf.gz",
+  "ngs": {
+    "bam": "/path/to/ngs.sorted.bam",
+    "filtered_barcodes": "/path/to/filtered/barcodes.tsv.gz"
+  },
+  "tgs": {
+    "bam": "/path/to/tgs.sorted.bam"
+  },
+  "pattern": {
+    "cb_lengths": [8, 8, 8],
+    "umi_length": 12,
+    "polyt_window": 18
+  },
+  "linker_pairs": [
+    {"name": "1", "a": "ATCCACGTGCTTGAGA", "b": "TCAGCATGCGGCTACG"},
+    {"name": "2", "a": "TCGGTGACAGCCATAT", "b": "CGTAGTCAGAAGCTGA"},
+    {"name": "3", "a": "CGAACATGTAGGTCTC", "b": "GACTACGTATTAGCAT"},
+    {"name": "4", "a": "GATTGTCACTAACGCG", "b": "ATGCTGACTCCTAGTC"}
+  ],
+  "linker": {
+    "max_edits": 3,
+    "max_total_edits": 6,
+    "max_indels": 3,
+    "middle_slop": 3,
+    "min_polyt": 6
+  },
+  "barcode": {
+    "max_segment_ed": 2,
+    "max_total_ed": 5,
+    "max_umi_ed": 3,
+    "min_cell_margin": 0.05
+  }
+}

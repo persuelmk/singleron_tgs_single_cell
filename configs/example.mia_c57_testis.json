@@ -1,0 +1,37 @@
+{
+  "sample_id": "sc_NGScDNA_C57_M_m1_testis",
+  "reference_genome_fasta": "/mnt/raid66/Personal_data/xiaruolan/workspace/refseq/GRCm39.primary_assembly.genome.fa",
+  "reference_annotation_gtf": "/mnt/raid66/Personal_data/xiaruolan/workspace/refseq/gencode.vM38.primary_assembly.basic.annotation.filtered.gtf",
+  "ngs": {
+    "bam": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/sc_NGScDNA_C57_M_m1_testis_Aligned.sortedByCoord.out.bam",
+    "filtered_barcodes": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/01_scNGS/01_celescope/c57/sc_NGScDNA_C57_M_m1_testis/outs/filtered/barcodes.tsv.gz"
+  },
+  "tgs": {
+    "bam": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/02_scONT/c57/minimap2/sc_ontcDNA_C57_M_m1_testis.sorted.bam",
+    "fastq": "/mnt/raid64/Mouse_iso_atlas/alignment/xiaruolan/MIA/Isoform_atlas/02_scONT/c57/nanofilt/sc_ontcDNA_C57_M_m1_testis.fq.gz"
+  },
+  "pattern": {
+    "cb_lengths": [8, 8, 8],
+    "umi_length": 12,
+    "polyt_window": 18
+  },
+  "linker_pairs": [
+    {"name": "1", "a": "ATCCACGTGCTTGAGA", "b": "TCAGCATGCGGCTACG"},
+    {"name": "2", "a": "TCGGTGACAGCCATAT", "b": "CGTAGTCAGAAGCTGA"},
+    {"name": "3", "a": "CGAACATGTAGGTCTC", "b": "GACTACGTATTAGCAT"},
+    {"name": "4", "a": "GATTGTCACTAACGCG", "b": "ATGCTGACTCCTAGTC"}
+  ],
+  "linker": {
+    "max_edits": 3,
+    "max_total_edits": 6,
+    "max_indels": 3,
+    "middle_slop": 3,
+    "min_polyt": 6
+  },
+  "barcode": {
+    "max_segment_ed": 2,
+    "max_total_ed": 5,
+    "max_umi_ed": 3,
+    "min_cell_margin": 0.05
+  }
+}

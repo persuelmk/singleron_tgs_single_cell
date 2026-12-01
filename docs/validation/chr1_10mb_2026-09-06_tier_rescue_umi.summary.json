@@ -1,0 +1,151 @@
+{
+  "status": "ANALYZED_EXPLORATORY",
+  "label": "chr1_3000001_13000000",
+  "region": "chr1:3000001-13000000",
+  "sample": "C57_M_m1_testis",
+  "chemistry": "GEXSCOPE-V1",
+  "date": "2026-09-06",
+  "revised": "2026-09-07",
+  "run_dir": "/mnt/raid66/Personal_data/xiaruolan/workspace/07.APA/01_project_MIA/results/runs/2026-09-06_testis_chr1_10mb_pipeline",
+  "caution": "Exploratory counts only; not accuracy/recall/same-molecule validation rates.",
+  "tier_definitions": {
+    "tier1": "3/3 barcode segments match filtered whitelist (ED<=2 per segment rules in stage1)",
+    "tier2": "2/3 barcode segments; subdivided by rescue outcome below",
+    "tier2-1": "tier2 rescued by filtered-whitelist joint gate (same NGS record: containment>0.60, CR ED<=2 on known segments, UR ED<=3, margin>0.05)",
+    "tier2-2": "tier2 rescued by raw-whitelist joint gate (same gates; raw-only cells reported separately from filtered)",
+    "tier2-unrescued": "tier2 not assigned after all rescue paths considered in this summary",
+    "tier3": "1/3 barcode segments only (stage1); NOT the former misnamed 'tier3_raw' step",
+    "naming_correction": "Pipeline script tier3_raw_joint_rescue.py still operates on unresolved tier2 (2/3) reads with raw whitelist; in this report those rescues are labeled tier2-2, not tier3."
+  },
+  "stage1": {
+    "tgs_reads": 11036,
+    "no_linker_pair": 3617,
+    "structure_pass": 7296,
+    "tier1": 4620,
+    "tier1_unique_best": 4945,
+    "tier2": 2591,
+    "tier3": 83,
+    "polyt_fail": 122,
+    "orientation_or_structure_ambiguous": 1
+  },
+  "tier2_rescue": {
+    "tier2_total": 2591,
+    "sources": {
+      "window_ngs_bam": "chr1:3M-13M subset extract used by pipeline Steps 2b/2c",
+      "full_ngs_bam_exploratory": "CeleScope full BAM requery for A-class empty-span fails (realign primary often off-chr1)"
+    },
+    "tier2_1_filtered_joint": {
+      "window_bam": 152,
+      "full_bam_A_class_extra": 40,
+      "merged": 192,
+      "note": "40 extras had empty span in window BAM; joint_pass_filtered on full BAM (71/73 extras off_chrom)."
+    },
+    "tier2_2_raw_joint": {
+      "window_bam": 204,
+      "of_which_raw_only_cell": 203,
+      "of_which_filtered_cell": 1,
+      "full_bam_A_class_extra_raw_only": 33,
+      "merged": 237,
+      "note": "Former pipeline label 'tier3_raw' / rescued_raw_joint; still 2/3 barcode tier2 reads."
+    },
+    "merged_rescued_total": {
+      "window_bam_only": 356,
+      "window_plus_full_bam_A_class": 429,
+      "rate_of_tier2_window_only": 0.137398,
+      "rate_of_tier2_merged": 0.165573
+    },
+    "tier2_unrescued": {
+      "after_window_bam_only": 2235,
+      "after_merged_full_bam": 2162,
+      "rate_after_merged": 0.834427
+    },
+    "gap_among_window_unrescued_2235": {
+      "A_span_empty_no_ngs": 1021,
+      "B_span_has_ngs_wrong_cells_only": 667,
+      "has_candidate_ngs_still_joint_fail": 504,
+      "no_valid_span": 43
+    },
+    "gap_among_merged_unrescued_2162": {
+      "A_span_empty_no_ngs_remaining": 948,
+      "B_span_has_ngs_wrong_cells_only": 667,
+      "has_candidate_ngs_still_joint_fail": 504,
+      "no_valid_span": 43
+    }
+  },
+  "tier3_one_of_three": {
+    "stage1_count": 83,
+    "rescued_in_this_run": 0,
+    "note": "True 1/3-segment tier; no dedicated rescue path executed in 2026-09-06 pipeline. Do not confuse with raw-whitelist tier2-2."
+  },
+  "full_bam_A_class_requery": {
+    "n_A_class": 1021,
+    "locus_bucket_counts": {
+      "off_chrom": 985,
+      "outside_window": 35,
+      "inside_window": 1
+    },
+    "status_counts": {
+      "ngs_present_no_barcode_match": 457,
+      "barcode_ok_umi_fail": 437,
+      "umi_ok_no_joint_cell": 51,
+      "joint_pass_filtered_cell": 40,
+      "joint_pass_raw_only_cell": 33,
+      "still_empty_span": 3
+    },
+    "rates_over_A": {
+      "any_ngs_in_span": 0.997062,
+      "known_barcode_segment_match": 0.549461,
+      "barcode_and_umi_ok": 0.12145,
+      "joint_pass_filtered_cell": 0.039177,
+      "joint_pass_raw_cell": 0.071499
+    },
+    "authority": [
+      "02_barcode/chr1_3000001_13000000_tier3_A_empty_full_ngs.tsv",
+      "02_barcode/chr1_3000001_13000000_tier3_A_empty_full_ngs.summary.json"
+    ]
+  },
+  "umi_boundary_analysis": {
+    "scope": "barcode_ok_umi_fail among A-class full-BAM requery (n=437)",
+    "question": "Is high UMI ED (often 5-8) explained by systematic CB3/spacer/UMI/polyT slice offset?",
+    "method": "Re-extract 12-mer at offsets -5..+5 and local +/-8 around b_end+9; compare uncensored ED to barcode-matched NGS UR set from full BAM; also test RC(UMI).",
+    "results": {
+      "n_targets": 437,
+      "n_with_barcode_matched_ur": 426,
+      "stage1_umi_recon_mismatch": 0,
+      "mean_polyt_t_frac": 0.838,
+      "nominal_ed_mean": 7.115,
+      "nominal_ed_le3": 2,
+      "best_offset_ed_mean": 5.493,
+      "best_offset_ed_le3": 36,
+      "best_offset_ed_le3_rate": 0.084507,
+      "local_window_ed_le3": 37,
+      "rc_umi_ed_le3": 2,
+      "offset_improve_ge2": 207,
+      "position_check_n80_single_ur_unrecovered": {
+        "mean_hamming": 9.06,
+        "overall_identity": 0.245,
+        "interpretation": "near random 0.25; no frame-shift diagonal"
+      }
+    },
+    "interpretation": [
+      "Systematic UMI window offset is NOT the main cause on this subset.",
+      "stage1 umi field matches b_end+9..+21 exactly (437/437).",
+      "Observed UMIs vs barcode-matched NGS URs behave like different molecules / weak barcode candidates, not +/-1-2 bp cut errors.",
+      "Do not change global UMI cut table or raise default UMI<=4 from this alone."
+    ],
+    "authority": [
+      "02_barcode/chr1_3000001_13000000_tier3_A_umi_boundary.tsv",
+      "02_barcode/chr1_3000001_13000000_tier3_A_umi_boundary.summary.json",
+      "src/diagnose_tgs_umi_boundary.py"
+    ]
+  },
+  "merged_with_cb_exploratory": {
+    "tier1_unique": 4609,
+    "tier2_1_window": 152,
+    "tier2_2_window": 204,
+    "pipeline_with_cb": 4965,
+    "plus_full_bam_A_class_extra": 73,
+    "exploratory_with_cb_if_merged": 5038,
+    "note": "5038 was not written into barcode_tags.realign.tsv; pipeline official with_cb remains 4965."
+  }
+}

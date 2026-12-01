@@ -1,0 +1,14 @@
+name: stsc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - pysam>=0.22
+  - tqdm>=4.66
+  - rapidfuzz>=3.0
+  - samtools>=1.18
+  - minimap2>=2.26
+  - htslib
+  - pytest>=7

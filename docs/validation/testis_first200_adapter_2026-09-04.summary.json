@@ -1,0 +1,26 @@
+{
+  "status": "ANALYZED_EXPLORATORY",
+  "scope": "end_adapter_presence_testis_200",
+  "input": "testis_first200.fq.gz",
+  "reads": 200,
+  "search_window_bp": 30,
+  "reference_window_5prime": "GCACCTAAGCAGTGGTATCAACGCAGAGTG",
+  "reference_window_3prime_rc": "CACTCTGCGTTGATACCACTGCTTAGGTGC",
+  "ispcr_core_23bp": "AAGCAGTGGTATCAACGCAGAGT",
+  "identity_threshold_0.80": {
+    "raw_5prime_only": { "count": 90, "rate": 0.45 },
+    "raw_or_rc_5prime": { "count": 121, "rate": 0.605 },
+    "raw_5prime_exact_match": { "count": 28, "rate": 0.14 },
+    "ispcr_core_raw_5prime": { "count": 96, "rate": 0.48 },
+    "ispcr_core_bidirectional_5prime": { "count": 136, "rate": 0.68 }
+  },
+  "identity_threshold_0.70": {
+    "raw_5prime_only": { "count": 103, "rate": 0.515 }
+  },
+  "bidirectional_breakdown_identity_0.80": {
+    "raw_only": 73,
+    "rc_only": 31,
+    "both_orientations": 17
+  },
+  "caution": "30 bp is search window, not adapter length; rates depend on motif and identity threshold"
+}

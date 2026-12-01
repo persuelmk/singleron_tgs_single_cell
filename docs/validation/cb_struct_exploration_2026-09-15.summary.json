@@ -1,0 +1,22 @@
+{
+  "status": "ANALYZED_EXPLORATORY",
+  "scope": "masked_tier1_cb_struct_exploration",
+  "n_positive": 1000,
+  "seed": 20260915,
+  "n_struct_territory": 79,
+  "take_top_precision": 0.316456,
+  "wrong_truth_absent": 20,
+  "wrong_truth_present_not_top": 34,
+  "wrong_shared_2_segs": 33,
+  "policy_cont_margin": {
+    "called": 49,
+    "correct": 20,
+    "precision": 0.408163
+  },
+  "policy_umi_prefer": {
+    "called": 50,
+    "correct": 24,
+    "precision": 0.48
+  },
+  "recommendation": "Do not promote CB_struct into formal CB. umi_prefer is exploratory-only (~48% on hard subset)."
+}

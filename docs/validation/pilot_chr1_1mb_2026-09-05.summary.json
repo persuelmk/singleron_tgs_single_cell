@@ -1,0 +1,54 @@
+{
+  "status": "ANALYZED_EXPLORATORY",
+  "run_id": "2026-09-05_testis_chr1_pipeline_pilot",
+  "sample": "C57 m1 testis",
+  "chemistry": "GEXSCOPE-V1",
+  "region": "chr1:3000001-4000000",
+  "label": "chr1_3000001_4000000",
+  "note": "1 Mb pilot; tier2 used legacy cell-region rescue (pre joint-realign path)",
+  "extract": {
+    "ngs_alignments": 2059,
+    "tgs_reads": 68,
+    "tgs_fastq_found": 68,
+    "tgs_fastq_missing": 0
+  },
+  "stage1": {
+    "reads": 68,
+    "structure_pass": 39,
+    "structure_pass_rate": 0.574,
+    "no_linker_pair": 27,
+    "no_linker_rate": 0.397,
+    "tier1": 28,
+    "tier1_unique_best": 29,
+    "tier2": 9,
+    "tier3": null
+  },
+  "structure_qc": {
+    "chimera_prefix_bp": 50,
+    "full_length": 12,
+    "chimera": 27,
+    "no_linker": 27,
+    "structure_not_pass": 2,
+    "full_length_rate_over_all": 0.176,
+    "chimera_rate_over_all": 0.397,
+    "no_linker_rate_over_all": 0.397
+  },
+  "barcode_merge": {
+    "with_cr_cy": 41,
+    "with_cb_tier1": 28,
+    "tier2_rescued": 0,
+    "tier2_unresolved": 9
+  },
+  "trim_align": {
+    "trimmed_reads": 39,
+    "alignments": 41,
+    "primary": 39,
+    "supplementary": 2,
+    "mapped_rate": 1.0
+  },
+  "umi_tags": {
+    "reads_with_ur_ub": 41,
+    "reads_with_cb_clustered": 28,
+    "tagged_bam_cb_alignments": 30
+  }
+}

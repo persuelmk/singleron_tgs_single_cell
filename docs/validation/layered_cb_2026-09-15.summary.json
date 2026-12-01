@@ -1,0 +1,114 @@
+{
+  "status": "ANALYZED_EXPLORATORY",
+  "date": "2026-09-15",
+  "doc": "docs/LAYERED_CB_ASSIGN.md",
+  "module": "singleron_tgs_single_cell.layered_cb_assign",
+  "calibration_masked_tier1": {
+    "n_positive": 1000,
+    "seed": 20260915,
+    "thresholds": {
+      "min_containment": 0.5,
+      "max_umi_ed_high": 3,
+      "min_cell_margin": 0.05
+    },
+    "feature_counts": {
+      "with_features": 523,
+      "no_barcode_hit": 108,
+      "empty_pool": 369
+    },
+    "layers": [
+      {
+        "tier": "CB_high",
+        "called": 294,
+        "correct": 293,
+        "wrong": 1,
+        "precision": 0.996599,
+        "overall_recovery": 0.293
+      },
+      {
+        "tier": "CB_unique",
+        "called": 111,
+        "correct": 83,
+        "wrong": 28,
+        "precision": 0.747748,
+        "overall_recovery": 0.083
+      },
+      {
+        "tier": "CB_struct",
+        "called": 49,
+        "correct": 20,
+        "wrong": 29,
+        "precision": 0.408163,
+        "overall_recovery": 0.02
+      }
+    ],
+    "combined_if_accept_all_layers": {
+      "called": 454,
+      "correct": 396,
+      "wrong": 58,
+      "precision": 0.872247,
+      "overall_recovery": 0.396,
+      "by_tier_counts": {
+        "CB_high": 294,
+        "unassigned": 546,
+        "CB_struct": 49,
+        "CB_unique": 111
+      }
+    },
+    "note": "CB_high intended for formal APA; CB_unique ~90% proxy from prior unique-only study; CB_struct exploratory. Combined precision mixes tiers."
+  },
+  "in_window": {
+    "n_in_window": 4538,
+    "counts": {
+      "CB_high_formal": 3110,
+      "CB_struct": 88,
+      "unassigned": 786,
+      "CB_unique": 291,
+      "CB_high_recomputed": 263
+    },
+    "rates": {
+      "CB_high": 0.743279,
+      "CB_unique": 0.064125,
+      "CB_struct": 0.019392,
+      "APA_strict": 0.743279,
+      "APA_strict_plus_unique": 0.807404,
+      "APA_exploratory": 0.826796
+    },
+    "thresholds": {
+      "min_containment": 0.5,
+      "max_umi_ed_high": 3,
+      "min_cell_margin": 0.05
+    },
+    "definitions": {
+      "CB_high": "Formal tier1_unique / tier2_joint_rescue, or recomputed cont+UMI joint",
+      "CB_unique": "No UMI hard gate; exactly one cont>0.50 barcode-matched cell",
+      "CB_struct": "No UMI hard gate; multi-cell cont ranking with margin>0.05",
+      "CB_APA_strict": "CB_high only",
+      "CB_APA_strict_plus_unique": "CB_high else CB_unique",
+      "CB_APA_exploratory": "CB_high else CB_unique else CB_struct",
+      "raw_excluded": "tier3_raw_rescue not promoted into CB_high"
+    }
+  },
+  "cb_struct_exploration": {
+    "status": "ANALYZED_EXPLORATORY",
+    "scope": "masked_tier1_cb_struct_exploration",
+    "n_positive": 1000,
+    "seed": 20260915,
+    "n_struct_territory": 79,
+    "take_top_precision": 0.316456,
+    "wrong_truth_absent": 20,
+    "wrong_truth_present_not_top": 34,
+    "wrong_shared_2_segs": 33,
+    "policy_cont_margin": {
+      "called": 49,
+      "correct": 20,
+      "precision": 0.408163
+    },
+    "policy_umi_prefer": {
+      "called": 50,
+      "correct": 24,
+      "precision": 0.48
+    },
+    "recommendation": "Do not promote CB_struct into formal CB. umi_prefer is exploratory-only (~48% on hard subset)."
+  }
+}
