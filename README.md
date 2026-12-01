@@ -93,6 +93,29 @@ stsc run --config configs/example.tier1_only.json --outdir ./out_cfg --threads 1
 
 ---
 
+## 读段定向、修剪与方向统一机制
+
+流水线在 Stage1 单遍扫描中完成读段定向、接头/条码修剪与方向统一，处理逻辑如下：
+
+1. **优先两端引物定向，缺引物时自动回退 Linker 双向定向**
+   - 优先采用 `pychopper` 风格的两端引物配对策略：在 read 两端 `150 bp`（`end_window`）内搜索 5′ 引物（`Illumina/R1`，自动识别 25 bp 全长 R1 或 13 bp 截短 PCR R1）与 3′ 引物（`ISPCR/TSO`）：
+     - 命中 `+:Illumina,-ISPCR` 保持原链；命中 `-:ISPCR,-Illumina` 反向互补，统一至工作链方向：  
+       `5′ R1 → CB1 — Linker1 — CB2 — Linker2 — CB3 — spacer — UMI → polyT → cDNA → 3′ ISPCR`
+   - **兜底机制（`fallback_linker = true`）**：对于缺少一端引物（如 3′ 端未测通 `ISPCR`）的 reads，自动回退到在正反双链上直接搜索 Linker 对并结合 polyT 信号确定链方向，不因缺 3′ 引物而丢弃有效 reads。
+
+2. **修剪 `CB + Linker + spacer + UMI` 与 3′ `ISPCR`，保留 `polyT + cDNA`**
+   - 对所有通过结构校验（`structure_pass`：找到合法 Linker 对且 polyT 窗口内 `T ≥ 6`，包含 `tier1` 与 `tier2`）的 reads：
+     - **5′ 侧**：从紧接 `CB3 + spacer + UMI` 之后的 **`polyt_start`（polyT 起点）** 向后截取，将前面的 `R1 + CB1/2/3 + Linker1/2 + spacer + UMI` 全部切除（同时已提取写入 `CR / CY / CB / UR / UY` 标签）；
+     - **3′ 侧**：若检测到 `ISPCR` 引物，连同其后的残余序列一并切除；
+     - 修剪后短于 `50 bp` 的片段以及未通过 `structure_pass` 的无结构 reads 不会进入 trimmed FASTQ。
+
+3. **统一翻转至 `5′ cDNA → 3′ polyA` 方向（默认 `cdna_orientation = "polya_sense"`）**
+   - 修剪得到 `5′ polyT → cDNA 3′` 后，默认执行一次**反向互补**（序列 `revcomp` 且质量值反转），将全部送入 `minimap2 -ax splice` 比对的 reads 统一为标准 mRNA 有义链方向：**`5′ cDNA → 3′ polyA`**；
+   - 由于切割起点位于 `polyt_start`，**3′ 端的 polyA 尾巴被完整保留**，便于下游直接开展 APA / PAS 位点鉴定与 polyA 尾分析。
+   - 如确需保留旧版 `5′ polyT → cDNA` 方向，可在配置中将 `trim.cdna_orientation` 设为 `"polyt_5prime"`。
+
+---
+
 ## 核心参数一览
 
 | 参数 | 默认值 | 说明 |
